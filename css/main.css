@@ -1,0 +1,16 @@
+/* Главный файл стилей — подключение слоев по методологии ITCSS */
+
+/* 1. Settings */
+@import url("./01-settings/variables.css");
+
+/* 2. Tools */
+@import url("./02-tools/mixins.css");
+
+/* 3. Generic */
+@import url("./03-generic/reset.css");
+
+/* 4. Elements */
+@import url("./04-elements/base.css");
+
+/* 7. Utilities */
+@import url("./07-utilities/helpers.css");
