@@ -12,5 +12,12 @@
 /* 4. Elements */
 @import url("./04-elements/base.css");
 
+/* 5. Objects */
+@import url("./05-objects/layout.css");
+
+/* 6. Components */
+@import url("./06-components/header.css");
+@import url("./06-components/footer.css");
+
 /* 7. Utilities */
 @import url("./07-utilities/helpers.css");
