@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Справочно-интерактивный интернет-ресурс о нереляционных СУБД (NoSQL): модели данных, теорема CAP, каталог систем, сравнение и подбор архитектуры.">
+  <title>NoSQL Atlas — Нереляционные СУБД</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('nosql_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="index">
+  <header class="site-header">
+    <div class="o-container site-header__inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo__mark" aria-hidden="true">{}</span>
+        <span>
+          NoSQL Atlas
+          <span class="site-logo__sub">Нереляционные СУБД</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
+          <li><a class="site-nav__link" href="models.html">Модели данных</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог СУБД</a></li>
+          <li>
+            <a class="site-nav__link" href="compare.html">
+              Сравнение и подбор
+              <span class="nav-badge" id="nav-compare-badge">3</span>
+            </a>
+          </li>
+          <li><a class="site-nav__link" href="use-cases.html">Сценарии</a></li>
+          <li><a class="site-nav__link" href="practice.html">Практикум</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему оформления"></button>
+        <button class="burger-btn" id="burger-btn" type="button" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="site-nav">
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="o-container hero__grid">
+        <div>
+          <span class="hero__badge">Справочник и интерактивная лаборатория NoSQL</span>
+          <h1 class="hero__title">Нереляционные СУБД: от моделей хранения до выбора архитектуры</h1>
+          <p class="hero__lead">
+            Разбираем документные, ключ-значение, колоночные и графовые базы данных без привязки к одному вендору.
+            Сравнивайте реальные системы, тестируйте компромиссы теоремы CAP и подбирайте хранилище под профиль нагрузки.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="catalog.html">Открыть каталог СУБД</a>
+            <a class="btn btn--secondary" href="compare.html#wizard">Подобрать СУБД под задачу</a>
+            <a class="btn btn--ghost" href="models.html">Изучить модели</a>
+          </div>
+        </div>
+
+        <aside class="hero__panel" aria-label="Сводка по ресурсу">
+          <div class="hero__panel-title">Что собрано на ресурсе</div>
+          <div class="hero__stats">
+            <div class="stat-card">
+              <div class="stat-card__value">4</div>
+              <div class="stat-card__label">базовых класса моделей NoSQL с разбором структур</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__value">10</div>
+              <div class="stat-card__label">реальных СУБД с примерами запросов и CAP-классом</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__value">3</div>
+              <div class="stat-card__label">интерактивных инструмента: сравнение, подбор и кластер</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__value">10</div>
+              <div class="stat-card__label">вопросов практикума с пояснениями и сохранением прогресса</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="o-section">
+      <div class="o-container">
+        <div class="o-section__head">
+          <div>
+            <h2>Четыре ключевых класса нереляционных СУБД</h2>
+            <p class="o-section__lead">
+              В отличие от реляционных систем, где данные укладываются в жёсткие нормализованные таблицы,
+              NoSQL-хранилища выбирают структуру данных под конкретный характер запросов и масштабирования.
+            </p>
+          </div>
+          <a class="btn btn--secondary btn--sm" href="models.html">Подробный разбор моделей &rarr;</a>
+        </div>
+
+        <div class="o-grid o-grid--4">
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="13" y2="17"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Документные</h3>
+            <p class="card__text">Хранят вложенные JSON/BSON-документы в коллекциях без фиксированной схемы колонок.</p>
+            <div class="card__tags">
+              <span class="tag tag--model">MongoDB</span>
+              <span class="tag">CouchDB</span>
+            </div>
+            <div class="card__footer">
+              <a href="catalog.html?model=document">Смотреть СУБД &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="12" r="4"/>
+                <path d="M12 12h10M18 12v3M21 12v2"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Ключ — значение</h3>
+            <p class="card__text">Минимальная задержка за счёт прямого доступа по хеш-ключу, часто с хранением в оперативной памяти.</p>
+            <div class="card__tags">
+              <span class="tag tag--model">Redis</span>
+              <span class="tag">DynamoDB</span>
+            </div>
+            <div class="card__footer">
+              <a href="catalog.html?model=key-value">Смотреть СУБД &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="5" height="18" rx="1"/>
+                <rect x="10" y="3" width="5" height="18" rx="1"/>
+                <rect x="17" y="3" width="4" height="18" rx="1"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Семейства столбцов</h3>
+            <p class="card__text">Заточены под линейное масштабирование записи и хранение больших массивов событий и телеметрии.</p>
+            <div class="card__tags">
+              <span class="tag tag--model">Cassandra</span>
+              <span class="tag">ScyllaDB</span>
+            </div>
+            <div class="card__footer">
+              <a href="catalog.html?model=wide-column">Смотреть СУБД &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="6" cy="6" r="3"/>
+                <circle cx="18" cy="6" r="3"/>
+                <circle cx="12" cy="18" r="3"/>
+                <line x1="8.5" y1="7.5" x2="15.5" y2="7.5"/>
+                <line x1="7.5" y1="8.6" x2="10.8" y2="15.4"/>
+                <line x1="16.5" y1="8.6" x2="13.2" y2="15.4"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Графовые</h3>
+            <p class="card__text">Хранят узлы и направленные связи напрямую, ускоряя многошаговые обходы и поиск паттернов.</p>
+            <div class="card__tags">
+              <span class="tag tag--model">Neo4j</span>
+              <span class="tag">ArangoDB</span>
+            </div>
+            <div class="card__footer">
+              <a href="catalog.html?model=graph">Смотреть СУБД &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="o-section o-section--alt">
+      <div class="o-container">
+        <div class="o-section__head">
+          <div>
+            <h2>Интерактивный разбор теоремы CAP</h2>
+            <p class="o-section__lead">
+              Теорема Эрика Брюера утверждает, что в распределённой системе при сетевом разделении нельзя одновременно
+              обеспечить полную согласованность и стопроцентную доступность. Нажмите на грань треугольника или кнопку ниже.
+            </p>
+          </div>
+        </div>
+
+        <div class="cap-board">
+          <div class="cap-board__visual">
+            <svg class="cap-svg" viewBox="0 0 360 300" role="img" aria-label="Схема треугольника теоремы CAP">
+              <line class="cap-svg__edge" data-cap-edge="CA" x1="180" y1="54" x2="72" y2="232"></line>
+              <line class="cap-svg__edge" data-cap-edge="CP" x1="180" y1="54" x2="288" y2="232"></line>
+              <line class="cap-svg__edge" data-cap-edge="AP" x1="72" y1="232" x2="288" y2="232"></line>
+
+              <text class="cap-svg__edge-label" data-cap-edge="CA" x="98" y="138">CA</text>
+              <text class="cap-svg__edge-label" data-cap-edge="CP" x="242" y="138">CP</text>
+              <text class="cap-svg__edge-label" data-cap-edge="AP" x="171" y="256">AP</text>
+
+              <circle class="cap-svg__node" cx="180" cy="54" r="38"></circle>
+              <text class="cap-svg__node-title" x="180" y="52">C</text>
+              <text class="cap-svg__node-sub" x="180" y="69">Согласов.</text>
+
+              <circle class="cap-svg__node" cx="72" cy="232" r="38"></circle>
+              <text class="cap-svg__node-title" x="72" y="230">A</text>
+              <text class="cap-svg__node-sub" x="72" y="247">Доступн.</text>
+
+              <circle class="cap-svg__node" cx="288" cy="232" r="38"></circle>
+              <text class="cap-svg__node-title" x="288" y="230">P</text>
+              <text class="cap-svg__node-sub" x="288" y="247">Разделение</text>
+            </svg>
+
+            <div class="cap-controls" role="group" aria-label="Выбор комбинации CAP">
+              <button class="btn btn--secondary btn--sm" type="button" data-cap-select="CP">CP (Согласованность)</button>
+              <button class="btn btn--secondary btn--sm" type="button" data-cap-select="AP">AP (Доступность)</button>
+              <button class="btn btn--secondary btn--sm" type="button" data-cap-select="CA">CA (Одиночный узел)</button>
+            </div>
+          </div>
+
+          <div class="cap-panel" id="cap-panel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="o-section">
+      <div class="o-container">
+        <div class="o-section__head">
+          <div>
+            <h2>Когда оправдан переход на NoSQL</h2>
+            <p class="o-section__lead">
+              Реляционные СУБД остаются базовым стандартом для строгой отчётности и сложных транзакций,
+              но при росте нагрузки или изменчивой схеме данных нереляционные решения снимают узкие места.
+            </p>
+          </div>
+          <a class="btn btn--primary btn--sm" href="use-cases.html">Разобрать реальные кейсы &rarr;</a>
+        </div>
+
+        <div class="o-grid o-grid--3">
+          <article class="card">
+            <h3 class="card__title">Горизонтальный рост</h3>
+            <p class="card__text">
+              Вместо покупки всё более дорогого сервера данные автоматически шардируются между десятками
+              стандартных узлов без переписывания прикладного кода.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="card__title">Полиморфные сущности</h3>
+            <p class="card__text">
+              Карточки товаров, пользовательские профили и события аналитики часто имеют разный набор атрибутов —
+              документные хранилища принимают их без миграций схемы.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="card__title">Предсказуемые задержки</h3>
+            <p class="card__text">
+              Денормализация, отсутствие тяжёлых <code>JOIN</code> и хранение горячих данных в памяти позволяют
+              удерживать время ответа на уровне долей миллисекунды.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="o-container">
+      <div class="site-footer__grid">
+        <div>
+          <div class="site-footer__title">NoSQL Atlas</div>
+          <p class="site-footer__text">
+            Учебный клиентский интернет-ресурс «Нереляционные СУБД».
+            Выполнен в рамках курсовой работы по дисциплине «Проектирование и разработка клиентских частей интернет-ресурсов» (РТУ МИРЭА).
+          </p>
+        </div>
+
+        <div>
+          <div class="site-footer__title">Разделы</div>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="index.html">Главная</a></li>
+            <li><a class="site-footer__link" href="models.html">Модели данных</a></li>
+            <li><a class="site-footer__link" href="catalog.html">Каталог СУБД</a></li>
+            <li><a class="site-footer__link" href="compare.html">Сравнение и подбор</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="site-footer__title">Практика и код</div>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="use-cases.html">Сценарии и калькулятор</a></li>
+            <li><a class="site-footer__link" href="practice.html">Тест и заявка в каталог</a></li>
+            <li><a class="site-footer__link" href="https://github.com/Mayakofsky/nosql-dbms" target="_blank" rel="noopener noreferrer">Репозиторий на GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>Грубский Д. Д., группа ИКБО-22-25, РТУ МИРЭА</span>
+        <span>HTML5 &bull; CSS3 (БЭМ + ITCSS) &bull; JavaScript (ES-модули) &bull; 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top-btn" type="button" aria-label="Вернуться наверх">&uarr;</button>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
