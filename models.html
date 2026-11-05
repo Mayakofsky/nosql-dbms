@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Четыре основные модели данных нереляционных СУБД: документные, ключ-значение, колоночные и графовые. Сравнение ACID и BASE.">
+  <title>Модели данных — NoSQL Atlas</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('nosql_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="models">
+  <header class="site-header">
+    <div class="o-container site-header__inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo__mark" aria-hidden="true">{}</span>
+        <span>
+          NoSQL Atlas
+          <span class="site-logo__sub">Нереляционные СУБД</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="models.html" aria-current="page">Модели данных</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог СУБД</a></li>
+          <li>
+            <a class="site-nav__link" href="compare.html">
+              Сравнение и подбор
+              <span class="nav-badge" id="nav-compare-badge">3</span>
+            </a>
+          </li>
+          <li><a class="site-nav__link" href="use-cases.html">Сценарии</a></li>
+          <li><a class="site-nav__link" href="practice.html">Практикум</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему оформления"></button>
+        <button class="burger-btn" id="burger-btn" type="button" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="site-nav">
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="o-page-header">
+      <div class="o-container">
+        <span class="o-page-header__eyebrow">Архитектура хранения</span>
+        <h1>Модели данных нереляционных СУБД</h1>
+        <p class="o-page-header__desc">
+          Выбор модели данных определяет не только способ записи на диск, но и то, какие запросы будут выполняться
+          за миллисекунды, а какие потребуют полного сканирования. Ниже показано, как одна сущность — заказ интернет-магазина —
+          проектируется в каждом из четырёх классов NoSQL.
+        </p>
+      </div>
+    </section>
+
+    <section class="o-section">
+      <div class="o-container">
+        <h2 class="u-mb-md">Интерактивный разбор: одна предметная область в 4 моделях</h2>
+
+        <div class="tabs" id="models-tabs">
+          <div class="tabs__list" role="tablist" aria-label="Классы моделей NoSQL">
+            <button class="tabs__btn tabs__btn--active" type="button" role="tab" aria-selected="true" data-model-tab="document">1. Документная</button>
+            <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-model-tab="key-value">2. Ключ — значение</button>
+            <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-model-tab="wide-column">3. Семейства столбцов</button>
+            <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-model-tab="graph">4. Графовая</button>
+          </div>
+
+          <div class="explorer" id="model-explorer-view" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="o-section o-section--alt">
+      <div class="o-container">
+        <div class="o-section__head">
+          <div>
+            <h2>Сравнение подходов ACID и BASE</h2>
+            <p class="o-section__lead">
+              Реляционные СУБД традиционно опираются на строгую модель транзакций ACID. Многие распределённые NoSQL-кластеры
+              допускают ослабление немедленной согласованности ради высокой доступности и линейного роста (принципы BASE).
+            </p>
+          </div>
+        </div>
+
+        <div class="o-table-wrap t-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Критерий</th>
+                <th>ACID (реляционные и часть CP NoSQL)</th>
+                <th>BASE (распределённые AP NoSQL)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Расшифровка</strong></td>
+                <td>Atomicity, Consistency, Isolation, Durability</td>
+                <td>Basically Available, Soft state, Eventual consistency</td>
+              </tr>
+              <tr>
+                <td><strong>Согласованность чтения</strong></td>
+                <td>Строгая: после коммита все клиенты сразу видят новое значение</td>
+                <td>Конечная: реплики сходятся за доли секунды или секунды</td>
+              </tr>
+              <tr>
+                <td><strong>Приоритет при сбое сети</strong></td>
+                <td>Запрет противоречивой записи, сохранность инвариантов</td>
+                <td>Продолжение обслуживания клиентов на доступных узлах</td>
+              </tr>
+              <tr>
+                <td><strong>Масштабирование</strong></td>
+                <td>Чаще вертикальное или ограниченное шардирование</td>
+                <td>Горизонтальное добавление равноправных узлов</td>
+              </tr>
+              <tr>
+                <td><strong>Типичные задачи</strong></td>
+                <td>Банковские проводки, учёт остатков, биллинг</td>
+                <td>Ленты активности, кэш, телеметрия, корзины покупок</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="o-section">
+      <div class="o-container">
+        <h2 class="u-mb-md">Частые вопросы при проектировании NoSQL-схемы</h2>
+        <details open>
+          <summary>Почему в документных и колоночных базах данные часто дублируют?</summary>
+          <p>
+            Денормализация позволяет читать всю нужную карточку или экран за один дисковый/сетевой запрос без распределённых
+            объединений (<code>JOIN</code>). Платой за скорость чтения становится необходимость обновлять копии при редких изменениях.
+          </p>
+        </details>
+        <details>
+          <summary>Можно ли обойтись вообще без реляционной СУБД в крупном проекте?</summary>
+          <p>
+            На практике чаще используют полиглотное хранение (Polyglot Persistence): например, PostgreSQL для биллинга,
+            Redis для кэша и сессий, Elasticsearch для полнотекстового поиска и Cassandra для логов событий.
+          </p>
+        </details>
+        <details>
+          <summary>Означает ли NoSQL полное отсутствие схемы данных?</summary>
+          <p>
+            Нет. Схема переносится из уровня жёстких DDL-ограничений СУБД в уровень приложения или опциональных валидаторов
+            (например, JSON Schema в MongoDB), что упрощает постепенное развитие структур без простоев.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="o-container">
+      <div class="site-footer__grid">
+        <div>
+          <div class="site-footer__title">NoSQL Atlas</div>
+          <p class="site-footer__text">
+            Учебный клиентский интернет-ресурс «Нереляционные СУБД».
+            Выполнен в рамках курсовой работы по дисциплине «Проектирование и разработка клиентских частей интернет-ресурсов» (РТУ МИРЭА).
+          </p>
+        </div>
+        <div>
+          <div class="site-footer__title">Разделы</div>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="index.html">Главная</a></li>
+            <li><a class="site-footer__link" href="models.html">Модели данных</a></li>
+            <li><a class="site-footer__link" href="catalog.html">Каталог СУБД</a></li>
+            <li><a class="site-footer__link" href="compare.html">Сравнение и подбор</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="site-footer__title">Практика и код</div>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="use-cases.html">Сценарии и калькулятор</a></li>
+            <li><a class="site-footer__link" href="practice.html">Тест и заявка в каталог</a></li>
+            <li><a class="site-footer__link" href="https://github.com/Mayakofsky/nosql-dbms" target="_blank" rel="noopener noreferrer">Репозиторий на GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>Грубский Д. Д., группа ИКБО-22-25, РТУ МИРЭА</span>
+        <span>HTML5 &bull; CSS3 (БЭМ + ITCSS) &bull; JavaScript (ES-модули) &bull; 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top-btn" type="button" aria-label="Вернуться наверх">&uarr;</button>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
