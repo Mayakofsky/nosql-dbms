@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интерактивный каталог нереляционных СУБД: фильтрация по модели данных и классу CAP, просмотр примеров запросов и добавление в сравнение.">
+  <title>Каталог СУБД — NoSQL Atlas</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('nosql_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="catalog">
+  <header class="site-header">
+    <div class="o-container site-header__inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo__mark" aria-hidden="true">{}</span>
+        <span>
+          NoSQL Atlas
+          <span class="site-logo__sub">Нереляционные СУБД</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="models.html">Модели данных</a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог СУБД</a></li>
+          <li>
+            <a class="site-nav__link" href="compare.html">
+              Сравнение и подбор
+              <span class="nav-badge" id="nav-compare-badge">3</span>
+            </a>
+          </li>
+          <li><a class="site-nav__link" href="use-cases.html">Сценарии</a></li>
+          <li><a class="site-nav__link" href="practice.html">Практикум</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему оформления"></button>
+        <button class="burger-btn" id="burger-btn" type="button" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="site-nav">
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="o-page-header">
+      <div class="o-container">
+        <span class="o-page-header__eyebrow">Интерактивный справочник</span>
+        <h1>Каталог нереляционных СУБД</h1>
+        <p class="o-page-header__desc">
+          Данные подгружаются из локального JSON-файла. Отфильтруйте системы по модели хранения, гарантиям CAP или
+          быстро найдите по названию, откройте пример запроса и добавьте до четырёх СУБД в таблицу сравнения.
+        </p>
+      </div>
+    </section>
+
+    <section class="o-section">
+      <div class="o-container">
+        <form class="filter-bar" id="catalog-filters" aria-label="Фильтры каталога СУБД">
+          <div class="filter-bar__group">
+            <label class="filter-bar__label" for="filter-search">Поиск по названию или описанию</label>
+            <input class="filter-bar__control" id="filter-search" type="search" placeholder="Например: MongoDB, кэш, граф...">
+          </div>
+
+          <div class="filter-bar__group">
+            <label class="filter-bar__label" for="filter-model">Модель данных</label>
+            <select class="filter-bar__control" id="filter-model">
+              <option value="all">Все модели</option>
+              <option value="document">Документная</option>
+              <option value="key-value">Ключ — значение</option>
+              <option value="wide-column">Семейства столбцов</option>
+              <option value="graph">Графовая</option>
+            </select>
+          </div>
+
+          <div class="filter-bar__group">
+            <label class="filter-bar__label" for="filter-cap">Класс CAP</label>
+            <select class="filter-bar__control" id="filter-cap">
+              <option value="all">Все (CP / AP)</option>
+              <option value="CP">Только CP</option>
+              <option value="AP">Только AP</option>
+            </select>
+          </div>
+
+          <div class="filter-bar__group">
+            <label class="filter-bar__label" for="filter-sort">Сортировка</label>
+            <select class="filter-bar__control" id="filter-sort">
+              <option value="default">По умолчанию</option>
+              <option value="name">По алфавиту (А–Я)</option>
+              <option value="write">По скорости записи</option>
+              <option value="read">По скорости чтения</option>
+              <option value="scale">По масштабируемости</option>
+            </select>
+          </div>
+
+          <button class="btn btn--ghost" id="filter-reset" type="button">Сбросить</button>
+        </form>
+
+        <div class="catalog-meta">
+          <span id="catalog-count" aria-live="polite">Загрузка справочника...</span>
+          <a class="btn btn--secondary btn--sm" href="compare.html">Перейти к сравнению &rarr;</a>
+        </div>
+
+        <div class="catalog-notice u-hidden" id="catalog-notice" role="status"></div>
+
+        <div class="o-grid o-grid--3" id="catalog-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="db-modal" id="db-modal" aria-labelledby="db-modal-title">
+    <div class="db-modal__content" id="db-modal-body"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="o-container">
+      <div class="site-footer__grid">
+        <div>
+          <div class="site-footer__title">NoSQL Atlas</div>
+          <p class="site-footer__text">
+            Учебный клиентский интернет-ресурс «Нереляционные СУБД».
+            Выполнен в рамках курсовой работы по дисциплине «Проектирование и разработка клиентских частей интернет-ресурсов» (РТУ МИРЭА).
+          </p>
+        </div>
+        <div>
+          <div class="site-footer__title">Разделы</div>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="index.html">Главная</a></li>
+            <li><a class="site-footer__link" href="models.html">Модели данных</a></li>
+            <li><a class="site-footer__link" href="catalog.html">Каталог СУБД</a></li>
+            <li><a class="site-footer__link" href="compare.html">Сравнение и подбор</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="site-footer__title">Практика и код</div>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="use-cases.html">Сценарии и калькулятор</a></li>
+            <li><a class="site-footer__link" href="practice.html">Тест и заявка в каталог</a></li>
+            <li><a class="site-footer__link" href="https://github.com/Mayakofsky/nosql-dbms" target="_blank" rel="noopener noreferrer">Репозиторий на GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>Грубский Д. Д., группа ИКБО-22-25, РТУ МИРЭА</span>
+        <span>HTML5 &bull; CSS3 (БЭМ + ITCSS) &bull; JavaScript (ES-модули) &bull; 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top-btn" type="button" aria-label="Вернуться наверх">&uarr;</button>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
