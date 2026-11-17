@@ -4,8 +4,10 @@ import { initCapBoard } from './modules/cap.js';
 import { initModelsExplorer } from './modules/modelsExplorer.js';
 import { initCatalog } from './modules/catalog.js';
 import { initComparison } from './modules/comparison.js';
+import { renderCompareChart, bindChartListeners } from './modules/chart.js';
+import { initWizard } from './modules/wizard.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   initTheme();
   initNavigation();
 
@@ -17,6 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
   } else if (page === 'catalog') {
     initCatalog();
   } else if (page === 'compare') {
-    initComparison();
+    bindChartListeners();
+    const list = await initComparison(renderCompareChart);
+    initWizard(list);
   }
 });
