@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Прикладные сценарии использования нереляционных СУБД и интерактивный калькулятор расчёта ёмкости, репликации и кворума NoSQL-кластера.">
+  <title>Сценарии и архитектура — NoSQL Atlas</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('nosql_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="use-cases">
+  <header class="site-header">
+    <div class="o-container site-header__inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo__mark" aria-hidden="true">{}</span>
+        <span>
+          NoSQL Atlas
+          <span class="site-logo__sub">Нереляционные СУБД</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="models.html">Модели данных</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог СУБД</a></li>
+          <li>
+            <a class="site-nav__link" href="compare.html">
+              Сравнение и подбор
+              <span class="nav-badge" id="nav-compare-badge">3</span>
+            </a>
+          </li>
+          <li><a class="site-nav__link site-nav__link--active" href="use-cases.html" aria-current="page">Сценарии</a></li>
+          <li><a class="site-nav__link" href="practice.html">Практикум</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему оформления"></button>
+        <button class="burger-btn" id="burger-btn" type="button" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="site-nav">
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="o-page-header">
+      <div class="o-container">
+        <span class="o-page-header__eyebrow">Практика проектирования</span>
+        <h1>Архитектурные сценарии и расчёт кластера</h1>
+        <p class="o-page-header__desc">
+          Примеры промышленного применения NoSQL в различных отраслях и калькулятор базовых параметров
+          распределённого кластера: фактора репликации, кворума чтения/записи и числа отказоустойчивых узлов.
+        </p>
+      </div>
+    </section>
+
+    <section class="o-section">
+      <div class="o-container">
+        <div class="o-section__head">
+          <div>
+            <h2>Типовые отраслевые кейсы</h2>
+            <p class="o-section__lead">Отфильтруйте примеры по отрасли, чтобы увидеть выбор СУБД и ключевой паттерн хранения.</p>
+          </div>
+          <div class="tabs__list" id="case-filters" style="margin-bottom: 0;" role="group" aria-label="Фильтр кейсов по отрасли">
+            <button class="tabs__btn tabs__btn--active" type="button" data-case-filter="all">Все кейсы</button>
+            <button class="tabs__btn" type="button" data-case-filter="ecommerce">E-commerce</button>
+            <button class="tabs__btn" type="button" data-case-filter="fintech">Финтех</button>
+            <button class="tabs__btn" type="button" data-case-filter="iot">IoT и телеметрия</button>
+            <button class="tabs__btn" type="button" data-case-filter="social">Соцсети</button>
+          </div>
+        </div>
+
+        <div class="o-grid o-grid--2" id="cases-grid">
+          <article class="card" data-case-category="ecommerce">
+            <div class="card__header">
+              <h3 class="card__title">Каталог товаров с переменными атрибутами</h3>
+              <span class="tag tag--model">MongoDB + Elasticsearch</span>
+            </div>
+            <p class="card__text">
+              Ноутбуки, одежда и стройматериалы имеют несовпадающие характеристики. Хранение карточек в виде JSON-документов
+              в MongoDB избавляет от десятков разреженных таблиц, а синхронизация с Elasticsearch обеспечивает быстрый фасетный поиск.
+            </p>
+            <ul class="info-list">
+              <li class="info-list__item">Паттерн: Attribute Pattern + индексация по популярным фильтрам</li>
+              <li class="info-list__item">Результат: добавление новой категории без миграции БД</li>
+            </ul>
+          </article>
+
+          <article class="card" data-case-category="ecommerce">
+            <div class="card__header">
+              <h3 class="card__title">Сессии, корзины и защита от перегрузки (Rate Limiting)</h3>
+              <span class="tag tag--cp">Redis</span>
+            </div>
+            <p class="card__text">
+              Во время распродаж поток обращений за сессией и корзиной вырастает в десятки раз. Вынос эфемерного состояния
+              в Redis с автоматическим TTL разгружает основную базу данных и удерживает задержку ниже 1 мс.
+            </p>
+            <ul class="info-list">
+              <li class="info-list__item">Паттерн: Cache-Aside + Sliding Window Counter</li>
+              <li class="info-list__item">Результат: снижение нагрузки на основную СУБД на 70–85%</li>
+            </ul>
+          </article>
+
+          <article class="card" data-case-category="iot">
+            <div class="card__header">
+              <h3 class="card__title">Приём телеметрии с промышленных датчиков</h3>
+              <span class="tag tag--ap">Apache Cassandra / ScyllaDB</span>
+            </div>
+            <p class="card__text">
+              Тысячи сенсоров ежесекундно отправляют показания температуры и давления. Колоночная таблица с составным
+              ключом партиции <code>(sensor_id, day)</code> равномерно распределяет запись по всем узлам кластера.
+            </p>
+            <ul class="info-list">
+              <li class="info-list__item">Паттерн: Time-Bucket Partitioning + TTL автоудаления старых данных</li>
+              <li class="info-list__item">Результат: устойчивая запись сотен тысяч событий в секунду</li>
+            </ul>
+          </article>
+
+          <article class="card" data-case-category="fintech">
+            <div class="card__header">
+              <h3 class="card__title">Выявление мошеннических цепочек платежей</h3>
+              <span class="tag tag--cp">Neo4j</span>
+            </div>
+            <p class="card__text">
+              Антифрод-модуль связывает аккаунты, банковские карты, IP-адреса и устройства в единый граф. При попытке
+              перевода запрос на Cypher за миллисекунды проверяет наличие общих скомпрометированных узлов на глубине 3–4 шагов.
+            </p>
+            <ul class="info-list">
+              <li class="info-list__item">Паттерн: поиск колец переводов и общих идентификаторов устройств</li>
+              <li class="info-list__item">Результат: проверка транзакции в реальном времени до авторизации</li>
+            </ul>
+          </article>
+
+          <article class="card" data-case-category="social">
+            <div class="card__header">
+              <h3 class="card__title">Граф подписок и персональные рекомендации</h3>
+              <span class="tag tag--model">Neo4j + Redis</span>
+            </div>
+            <p class="card__text">
+              Связи между пользователями, публикациями и интересами моделируются в графовой СУБД для расчёта общих
+              контактов, а готовые ленты публикаций кэшируются в списках Redis для мгновенной выдачи на мобильных клиентах.
+            </p>
+            <ul class="info-list">
+              <li class="info-list__item">Паттерн: Polyglot Persistence (граф + in-memory кэш лент)</li>
+              <li class="info-list__item">Результат: предсказуемое время формирования ленты при миллионах связей</li>
+            </ul>
+          </article>
+
+          <article class="card" data-case-category="fintech">
+            <div class="card__header">
+              <h3 class="card__title">Аудит действий и неизменяемый журнал событий</h3>
+              <span class="tag tag--ap">Elasticsearch + Cassandra</span>
+            </div>
+            <p class="card__text">
+              Все операции пользователей фиксируются в append-only хранилище Cassandra для долгосрочного архива,
+              а последние 30 дней индексируются в Elasticsearch для быстрого расследования инцидентов командой безопасности.
+            </p>
+            <ul class="info-list">
+              <li class="info-list__item">Паттерн: горячий и холодный контур хранения (Hot/Cold Tiering)</li>
+              <li class="info-list__item">Результат: баланс между скоростью поиска и стоимостью хранения</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="o-section o-section--alt">
+      <div class="o-container">
+        <div class="o-section__head">
+          <div>
+            <h2>Калькулятор ёмкости и кворума NoSQL-кластера</h2>
+            <p class="o-section__lead">
+              Оцените необходимый объём дискового пространства с учётом фактора репликации (RF), годового роста данных,
+              резерва под сжатие (compaction) и условий строгой кворумной согласованности <code>R + W &gt; RF</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="o-split">
+          <form class="form-card" id="cluster-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-field__label" for="calc-raw">Объём исходных данных (ГБ)</label>
+                <input class="form-field__input" id="calc-raw" name="rawGb" type="number" min="10" max="500000" value="450" required>
+                <span class="form-field__error" id="err-raw"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-field__label" for="calc-rf">Фактор репликации (RF)</label>
+                <select class="form-field__input" id="calc-rf" name="rf">
+                  <option value="1">RF = 1 (без репликации)</option>
+                  <option value="2">RF = 2 (две копии)</option>
+                  <option value="3" selected>RF = 3 (стандарт для продакшена)</option>
+                  <option value="5">RF = 5 (геораспределённый кластер)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-field__label" for="calc-growth">Прогноз роста за год (%)</label>
+                <input class="form-field__input" id="calc-growth" name="growth" type="number" min="0" max="500" value="40" required>
+                <span class="form-field__error" id="err-growth"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-field__label" for="calc-node-cap">Диск одного узла (ГБ)</label>
+                <input class="form-field__input" id="calc-node-cap" name="nodeCap" type="number" min="100" max="32000" value="1000" required>
+                <span class="form-field__error" id="err-node-cap"></span>
+              </div>
+            </div>
+
+            <div class="form-card__actions">
+              <button class="btn btn--primary" type="submit">Рассчитать параметры кластера</button>
+            </div>
+          </form>
+
+          <div class="card" id="cluster-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="o-container">
+      <div class="site-footer__grid">
+        <div>
+          <div class="site-footer__title">NoSQL Atlas</div>
+          <p class="site-footer__text">
+            Учебный клиентский интернет-ресурс «Нереляционные СУБД».
+            Выполнен в рамках курсовой работы по дисциплине «Проектирование и разработка клиентских частей интернет-ресурсов» (РТУ МИРЭА).
+          </p>
+        </div>
+        <div>
+          <div class="site-footer__title">Разделы</div>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="index.html">Главная</a></li>
+            <li><a class="site-footer__link" href="models.html">Модели данных</a></li>
+            <li><a class="site-footer__link" href="catalog.html">Каталог СУБД</a></li>
+            <li><a class="site-footer__link" href="compare.html">Сравнение и подбор</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="site-footer__title">Практика и код</div>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="use-cases.html">Сценарии и калькулятор</a></li>
+            <li><a class="site-footer__link" href="practice.html">Тест и заявка в каталог</a></li>
+            <li><a class="site-footer__link" href="https://github.com/Mayakofsky/nosql-dbms" target="_blank" rel="noopener noreferrer">Репозиторий на GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>Грубский Д. Д., группа ИКБО-22-25, РТУ МИРЭА</span>
+        <span>HTML5 &bull; CSS3 (БЭМ + ITCSS) &bull; JavaScript (ES-модули) &bull; 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top-btn" type="button" aria-label="Вернуться наверх">&uarr;</button>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

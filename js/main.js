@@ -6,6 +6,7 @@ import { initCatalog } from './modules/catalog.js';
 import { initComparison } from './modules/comparison.js';
 import { renderCompareChart, bindChartListeners } from './modules/chart.js';
 import { initWizard } from './modules/wizard.js';
+import { initUseCases } from './modules/calculator.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
   initTheme();
@@ -22,5 +23,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     bindChartListeners();
     const list = await initComparison(renderCompareChart);
     initWizard(list);
+  } else if (page === 'use-cases') {
+    initUseCases();
   }
 });
