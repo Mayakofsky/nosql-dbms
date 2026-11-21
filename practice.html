@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интерактивный тест для самопроверки по нереляционным СУБД и форма предложения новой СУБД в каталог с клиентской валидацией.">
+  <title>Практикум и заявки — NoSQL Atlas</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('nosql_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="practice">
+  <header class="site-header">
+    <div class="o-container site-header__inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo__mark" aria-hidden="true">{}</span>
+        <span>
+          NoSQL Atlas
+          <span class="site-logo__sub">Нереляционные СУБД</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="models.html">Модели данных</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог СУБД</a></li>
+          <li>
+            <a class="site-nav__link" href="compare.html">
+              Сравнение и подбор
+              <span class="nav-badge" id="nav-compare-badge">3</span>
+            </a>
+          </li>
+          <li><a class="site-nav__link" href="use-cases.html">Сценарии</a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="practice.html" aria-current="page">Практикум</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему оформления"></button>
+        <button class="burger-btn" id="burger-btn" type="button" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="site-nav">
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="o-page-header">
+      <div class="o-container">
+        <span class="o-page-header__eyebrow">Самопроверка и обратная связь</span>
+        <h1>Практикум по NoSQL и заявка на добавление СУБД</h1>
+        <p class="o-page-header__desc">
+          Проверьте понимание моделей хранения, теоремы CAP и кворумной согласованности в тесте из 10 вопросов,
+          а ниже вы можете предложить новую нереляционную СУБД для пополнения каталога.
+        </p>
+      </div>
+    </section>
+
+    <section class="o-section">
+      <div class="o-container">
+        <div class="o-split">
+          <div class="quiz-card" id="quiz-root" aria-live="polite">
+            <p class="u-text-muted">Загрузка вопросов теста...</p>
+          </div>
+
+          <aside class="card">
+            <h2 class="card__title">История попыток (localStorage)</h2>
+            <p class="card__text">
+              Результаты прохождения сохраняются локально в браузере, чтобы отслеживать динамику подготовки.
+            </p>
+            <div id="quiz-history"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="o-section o-section--alt" id="suggest-db">
+      <div class="o-container">
+        <div class="o-section__head">
+          <div>
+            <h2>Предложить СУБД в каталог</h2>
+            <p class="o-section__lead">
+              Заполните форму с клиентской валидацией полей. Отправленные заявки сохраняются в локальном журнале браузера.
+            </p>
+          </div>
+        </div>
+
+        <div class="o-split">
+          <form class="form-card" id="suggest-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field" data-field="author">
+                <label class="form-field__label" for="sf-author">Ваше имя *</label>
+                <input class="form-field__input" id="sf-author" name="author" type="text" placeholder="Например: Даниил" required>
+                <span class="form-field__error"></span>
+              </div>
+
+              <div class="form-field" data-field="email">
+                <label class="form-field__label" for="sf-email">Электронная почта *</label>
+                <input class="form-field__input" id="sf-email" name="email" type="email" placeholder="student@edu.mirea.ru" required>
+                <span class="form-field__error"></span>
+              </div>
+
+              <div class="form-field" data-field="dbName">
+                <label class="form-field__label" for="sf-db-name">Название СУБД *</label>
+                <input class="form-field__input" id="sf-db-name" name="dbName" type="text" placeholder="Например: CockroachDB, RavenDB..." required>
+                <span class="form-field__error"></span>
+              </div>
+
+              <div class="form-field" data-field="model">
+                <label class="form-field__label" for="sf-model">Класс модели данных *</label>
+                <select class="form-field__input" id="sf-model" name="model" required>
+                  <option value="">Выберите модель...</option>
+                  <option value="Документная">Документная</option>
+                  <option value="Ключ — значение">Ключ — значение</option>
+                  <option value="Семейства столбцов">Семейства столбцов</option>
+                  <option value="Графовая">Графовая</option>
+                  <option value="Мультимодельная">Мультимодельная</option>
+                </select>
+                <span class="form-field__error"></span>
+              </div>
+
+              <div class="form-field form-field--full" data-field="docsUrl">
+                <label class="form-field__label" for="sf-url">Ссылка на документацию (необязательно)</label>
+                <input class="form-field__input" id="sf-url" name="docsUrl" type="url" placeholder="https://...">
+                <span class="form-field__error"></span>
+              </div>
+
+              <div class="form-field form-field--full" data-field="description">
+                <label class="form-field__label" for="sf-desc">Краткое описание и особенности (минимум 20 символов) *</label>
+                <textarea class="form-field__textarea" id="sf-desc" name="description" placeholder="Укажите модель хранения, класс CAP и типовые сценарии применения..." required></textarea>
+                <span class="form-field__error"></span>
+              </div>
+
+              <div class="form-field form-field--full" data-field="consent">
+                <label class="form-check">
+                  <input id="sf-consent" name="consent" type="checkbox" required>
+                  <span>Подтверждаю корректность введённых данных для локального сохранения заявки</span>
+                </label>
+                <span class="form-field__error"></span>
+              </div>
+            </div>
+
+            <div class="form-card__actions">
+              <button class="btn btn--primary" type="submit">Отправить заявку</button>
+              <button class="btn btn--ghost" type="reset">Очистить форму</button>
+            </div>
+
+            <div class="form-status u-hidden" id="sf-status" role="status"></div>
+          </form>
+
+          <div>
+            <h3 class="u-mb-md">Сохранённые заявки</h3>
+            <div class="submission-list" id="submission-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="o-container">
+      <div class="site-footer__grid">
+        <div>
+          <div class="site-footer__title">NoSQL Atlas</div>
+          <p class="site-footer__text">
+            Учебный клиентский интернет-ресурс «Нереляционные СУБД».
+            Выполнен в рамках курсовой работы по дисциплине «Проектирование и разработка клиентских частей интернет-ресурсов» (РТУ МИРЭА).
+          </p>
+        </div>
+        <div>
+          <div class="site-footer__title">Разделы</div>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="index.html">Главная</a></li>
+            <li><a class="site-footer__link" href="models.html">Модели данных</a></li>
+            <li><a class="site-footer__link" href="catalog.html">Каталог СУБД</a></li>
+            <li><a class="site-footer__link" href="compare.html">Сравнение и подбор</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="site-footer__title">Практика и код</div>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="use-cases.html">Сценарии и калькулятор</a></li>
+            <li><a class="site-footer__link" href="practice.html">Тест и заявка в каталог</a></li>
+            <li><a class="site-footer__link" href="https://github.com/Mayakofsky/nosql-dbms" target="_blank" rel="noopener noreferrer">Репозиторий на GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>Грубский Д. Д., группа ИКБО-22-25, РТУ МИРЭА</span>
+        <span>HTML5 &bull; CSS3 (БЭМ + ITCSS) &bull; JavaScript (ES-модули) &bull; 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top-btn" type="button" aria-label="Вернуться наверх">&uarr;</button>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

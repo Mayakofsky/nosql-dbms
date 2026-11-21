@@ -7,6 +7,7 @@ import { initComparison } from './modules/comparison.js';
 import { renderCompareChart, bindChartListeners } from './modules/chart.js';
 import { initWizard } from './modules/wizard.js';
 import { initUseCases } from './modules/calculator.js';
+import { initQuiz } from './modules/quiz.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
   initTheme();
@@ -25,5 +26,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initWizard(list);
   } else if (page === 'use-cases') {
     initUseCases();
+  } else if (page === 'practice') {
+    initQuiz();
   }
 });
