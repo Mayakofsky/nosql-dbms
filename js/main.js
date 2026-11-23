@@ -8,6 +8,7 @@ import { renderCompareChart, bindChartListeners } from './modules/chart.js';
 import { initWizard } from './modules/wizard.js';
 import { initUseCases } from './modules/calculator.js';
 import { initQuiz } from './modules/quiz.js';
+import { initFeedbackForm } from './modules/feedbackForm.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
   initTheme();
@@ -28,5 +29,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     initUseCases();
   } else if (page === 'practice') {
     initQuiz();
+    initFeedbackForm();
   }
 });
