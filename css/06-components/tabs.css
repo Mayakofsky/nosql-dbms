@@ -33,11 +33,19 @@
   color: var(--color-text-inverse);
 }
 
+.tabs__list--compact {
+  margin-bottom: 0;
+}
+
 .explorer {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: var(--space-lg);
   align-items: start;
+}
+
+.explorer > * {
+  min-width: 0;
 }
 
 .explorer__info {
@@ -121,7 +129,7 @@
 
 @media (max-width: 900px) {
   .explorer {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .explorer__meta {
     grid-template-columns: 1fr;

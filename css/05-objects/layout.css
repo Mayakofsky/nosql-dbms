@@ -36,6 +36,11 @@
   gap: var(--space-lg);
 }
 
+.o-grid > *,
+.o-split > * {
+  min-width: 0;
+}
+
 .o-grid--2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }

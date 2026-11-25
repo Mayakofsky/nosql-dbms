@@ -59,6 +59,21 @@
   gap: 0.5rem;
 }
 
+.compare-bar__select {
+  width: auto;
+  min-width: 190px;
+}
+
+@media (max-width: 600px) {
+  .compare-bar__controls {
+    width: 100%;
+  }
+  .compare-bar__select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
 .compare-table th:first-child,
 .compare-table td:first-child {
   width: 210px;
