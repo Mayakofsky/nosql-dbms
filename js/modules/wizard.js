@@ -104,10 +104,10 @@ export function initWizard(allDbms) {
           (item, index) => `
           <article class="wizard-item t-fade-in">
             <div class="wizard-item__head">
-              <div>
+              <div class="wizard-item__title-wrap">
                 <span class="tag tag--model">#${index + 1}</span>
-                <strong style="margin-left: 0.4rem;">${item.db.name}</strong>
-                <span class="tag ${item.db.cap === 'CP' ? 'tag--cp' : 'tag--ap'}" style="margin-left: 0.35rem;">${item.db.cap}</span>
+                <strong>${item.db.name}</strong>
+                <span class="tag ${item.db.cap === 'CP' ? 'tag--cp' : 'tag--ap'}">${item.db.cap}</span>
               </div>
               <span class="wizard-item__score">${item.percent}%</span>
             </div>

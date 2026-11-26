@@ -55,7 +55,7 @@ export function initFeedbackForm() {
             </div>
             <h4>${escapeHtml(item.dbName)}</h4>
             <p class="card__text u-mt-sm">${escapeHtml(item.description)}</p>
-            <p class="u-text-muted u-mt-sm" style="font-size: 0.82rem;">
+            <p class="submission-item__meta">
               Предложил: ${escapeHtml(item.author)} (${escapeHtml(item.email)})
               ${item.docsUrl ? ` &bull; <a href="${escapeHtml(item.docsUrl)}" target="_blank" rel="noopener noreferrer">Документация</a>` : ''}
             </p>
