@@ -12,6 +12,19 @@ const SERIES_COLORS_LIGHT = ['#0f766e', '#d97706', '#0369a1', '#7c3aed'];
 const SERIES_COLORS_DARK = ['#2dd4bf', '#fbbf24', '#38bdf8', '#c084fc'];
 
 let lastSelected = [];
+let resizeTimer = null;
+
+function drawRoundedTopRect(ctx, x, y, width, height, radius) {
+  const r = Math.min(radius, width / 2, height);
+  ctx.beginPath();
+  ctx.moveTo(x, y + height);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.lineTo(x + width - r, y);
+  ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+  ctx.lineTo(x + width, y + height);
+  ctx.closePath();
+}
 
 export function renderCompareChart(selectedDbms) {
   lastSelected = selectedDbms || [];
@@ -96,8 +109,7 @@ export function renderCompareChart(selectedDbms) {
       const y = pad.top + plotH - barH;
 
       ctx.fillStyle = palette[sIdx % palette.length];
-      ctx.beginPath();
-      ctx.roundRect(x, y, barWidth, barH, [4, 4, 0, 0]);
+      drawRoundedTopRect(ctx, x, y, barWidth, barH, 4);
       ctx.fill();
 
       ctx.fillStyle = textColor;
@@ -117,5 +129,8 @@ export function renderCompareChart(selectedDbms) {
 
 export function bindChartListeners() {
   window.addEventListener('themechange', () => renderCompareChart(lastSelected));
-  window.addEventListener('resize', () => renderCompareChart(lastSelected));
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => renderCompareChart(lastSelected), 100);
+  });
 }
