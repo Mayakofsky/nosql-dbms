@@ -9,6 +9,7 @@
 
 .o-section {
   padding-block: var(--space-xl);
+  scroll-margin-top: calc(var(--header-height) + 12px);
 }
 
 .o-section--alt {

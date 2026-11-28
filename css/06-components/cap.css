@@ -38,9 +38,13 @@
   stroke-width: 7;
 }
 
-.cap-svg__edge--active {
+line.cap-svg__edge--active {
   stroke: var(--color-accent);
   stroke-width: 8;
+}
+
+text.cap-svg__edge--active {
+  fill: var(--color-accent);
 }
 
 .cap-svg__node {
