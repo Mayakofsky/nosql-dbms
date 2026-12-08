@@ -49,6 +49,39 @@ export function initNavigation() {
     });
     onScroll();
   }
+
+  initScrollReveal();
+}
+
+export function initScrollReveal() {
+  if (
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    !('IntersectionObserver' in window)
+  ) {
+    return;
+  }
+
+  const targets = document.querySelectorAll('.o-section, .card, .case-card, .cap-board, .explorer');
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('t-reveal--visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.05, rootMargin: '0px 0px -24px 0px' }
+  );
+
+  targets.forEach((el, idx) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top > window.innerHeight * 0.92) {
+      el.classList.add('t-reveal');
+      el.style.setProperty('--reveal-delay', `${(idx % 4) * 60}ms`);
+      observer.observe(el);
+    }
+  });
 }
 
 export function updateCompareBadge() {

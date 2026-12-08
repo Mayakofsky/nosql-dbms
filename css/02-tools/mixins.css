@@ -1,4 +1,4 @@
-/* ITCSS Layer 2: Tools — вспомогательные правила фокуса, скролла и анимаций */
+/* ITCSS Layer 2: Tools — вспомогательные правила фокуса, скролла, переходов и анимаций */
 
 :root {
   --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.35);
@@ -6,6 +6,184 @@
 
 [data-theme="dark"] {
   --focus-ring: 0 0 0 3px rgba(45, 212, 191, 0.4);
+}
+
+/* Плавные межстраничные переходы (Cross-Document View Transitions) */
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes vtFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vtFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(root) {
+  animation: vtFadeOut 280ms ease both;
+}
+
+::view-transition-new(root) {
+  animation: vtFadeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+main {
+  overflow-x: clip;
+}
+
+/* Индивидуальные цветовые акценты и характер входа для каждой страницы */
+body[data-page="index"] {
+  --page-accent: #0f766e;
+  --page-tint: rgba(15, 118, 110, 0.08);
+}
+
+body[data-page="models"] {
+  --page-accent: #4f46e5;
+  --page-tint: rgba(79, 70, 229, 0.08);
+}
+
+body[data-page="catalog"] {
+  --page-accent: #059669;
+  --page-tint: rgba(5, 150, 105, 0.08);
+}
+
+body[data-page="compare"] {
+  --page-accent: #d97706;
+  --page-tint: rgba(217, 119, 6, 0.08);
+}
+
+body[data-page="use-cases"] {
+  --page-accent: #0284c7;
+  --page-tint: rgba(2, 132, 199, 0.08);
+}
+
+body[data-page="practice"] {
+  --page-accent: #7c3aed;
+  --page-tint: rgba(124, 58, 237, 0.08);
+}
+
+[data-theme="dark"] body[data-page="index"] {
+  --page-accent: #2dd4bf;
+  --page-tint: rgba(45, 212, 191, 0.12);
+}
+
+[data-theme="dark"] body[data-page="models"] {
+  --page-accent: #818cf8;
+  --page-tint: rgba(129, 140, 248, 0.12);
+}
+
+[data-theme="dark"] body[data-page="catalog"] {
+  --page-accent: #34d399;
+  --page-tint: rgba(52, 211, 153, 0.12);
+}
+
+[data-theme="dark"] body[data-page="compare"] {
+  --page-accent: #fbbf24;
+  --page-tint: rgba(251, 191, 36, 0.12);
+}
+
+[data-theme="dark"] body[data-page="use-cases"] {
+  --page-accent: #38bdf8;
+  --page-tint: rgba(56, 189, 248, 0.12);
+}
+
+[data-theme="dark"] body[data-page="practice"] {
+  --page-accent: #a78bfa;
+  --page-tint: rgba(167, 139, 250, 0.12);
+}
+
+@keyframes pageSlideUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pageSlideRight {
+  from { opacity: 0; transform: translateX(-36px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pageZoomIn {
+  from { opacity: 0; transform: scale(0.955) translateY(18px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes pageSlideLeft {
+  from { opacity: 0; transform: translateX(36px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pageDropIn {
+  from { opacity: 0; transform: translateY(-28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pageRiseScale {
+  from { opacity: 0; transform: scale(0.96) translateY(26px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+body[data-page="index"] main {
+  animation: pageSlideUp 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+body[data-page="models"] main {
+  animation: pageSlideRight 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+body[data-page="catalog"] main {
+  animation: pageZoomIn 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+body[data-page="compare"] main {
+  animation: pageSlideLeft 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+body[data-page="use-cases"] main {
+  animation: pageDropIn 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+body[data-page="practice"] main {
+  animation: pageRiseScale 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Наплыв секций и карточек при прокрутке (IntersectionObserver) */
+.t-reveal {
+  opacity: 0;
+  transform: translateY(34px) scale(0.985);
+  transition: opacity 550ms ease, transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.t-reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page] main {
+    animation: none !important;
+  }
+  .t-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 @keyframes fadeIn {
